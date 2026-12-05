@@ -16,7 +16,7 @@ Hard timeout: weekly run targets 60 min (06:00–07:00); hard stop at 07:10 → 
 
 **Structured Tool Outputs** (Tools):
 
-- search_jira / read_slack_threads / query_notion_database → OK: {items[], count, source, period}. FAIL: {status: "error", source, reason}. Count = 0 for a whole source in a normal week = "failed", not "quiet week".
+- search_jira / read_slack_threads / query_notion_sources → OK: {items[], count, source, period}. FAIL: {status: "error", source, reason}. Count = 0 for a whole source in a normal week = "failed", not "quiet week".
 - read_jira_issue → OK: {key, description, comments, account, labels}. FAIL: {status: "not_found" | "error"}.
 - lookup_account_segment → OK: {account, segment}. No match: {segment: "Unmapped"}, never a guess.
 - get_baseline_themes → OK: {weeks_found, themes[{name, count, segments, accounts}]}. weeks_found < 1 = "failed" (no comparison possible).
@@ -44,7 +44,7 @@ Can read sources, group themes, create the Notion report as Draft and DM the pre
 
 **Access Control:**
 
-Read-only on Jira CSUPPORT and PREQ, two public Slack channels (#cs-escalations, #feedback-enterprise) and four Notion databases (Customer Interviews, QBR/Account Notes, Sales Call Notes, Account Segments), plus past Juno reports. 
+Read-only on Jira CSUPPORT and PREQ, two public Slack channels (#cs-escalations, #feedback-enterprise) and four Notion sources (Customer Interviews, QBR/Account Notes, Sales Call Notes, Account Segments), plus past Juno reports. 
 No Slack DMs, private channels or Notion drafts/personal pages. The only DM Juno can send goes to the pre-configured user.
 
 **Fallback Protocols:**
