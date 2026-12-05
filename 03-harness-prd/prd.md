@@ -24,8 +24,8 @@ RocketShip PMs need this handled: Juno drafts a summary of signals from Jira Tic
 Sources:
  - Jira: tickets created or updated in last 7 days in the project CSUPPORT (Customer support) and PREQ (Product Bugs and requests), including the description, comments, reporter's account and labels. It can also see the linked issues.
  - Slack: threads from the last 7 days in the public customer-facing channels only: #cs-escalations, #feedback-enterprise.
- - Notion: pages created or edited in the last 7 days in 3 databases: Customer Interviews, QBR / Account Notes, Sales Call Notes.
-- Segment mapping: the Account Segments database in Notion (fields: Account, Aliases, Segment: SMB / Mid-Market / Enterprise, Vertical, Owner, Last reviewed). Juno uses it to detect a theme appearing in a segment for the first time. It's a Notion table rather than a CRM because it's maintained by Product and is enough for weekly reporting. Mentions from accounts not in the table are labelled "Unmapped" and listed separately in the report rather than assigned a guessed segment, because a wrong segment creates a false "new segment" signal.
+ - Notion: pages created or edited in the last 7 days in 3 sources: Customer Interviews, QBR / Account Notes, Sales Call Notes.
+- Segment mapping: the Account Segments source in Notion (fields: Account, Aliases, Segment: SMB / Mid-Market / Enterprise, Vertical, Owner, Last reviewed). Juno uses it to detect a theme appearing in a segment for the first time. It's a Notion table rather than a CRM because it's maintained by Product and is enough for weekly reporting. Mentions from accounts not in the table are labelled "Unmapped" and listed separately in the report rather than assigned a guessed segment, because a wrong segment creates a false "new segment" signal.
 - Baseline: the themes from the last 6 Juno weekly reports, with counts, segments and accounts. This is what makes it a comparison with past weeks and not just a summary.
 - Weekly report: the frozen Monday–Sunday snapshot (7 days). On-demand: up to 15 days by default.
 
@@ -54,7 +54,7 @@ Unreachable source: Juno retries for 30 minutes. If a source is still down, it d
 - search_jira(projects=["CSUPPORT","PREQ"], updated_from, updated_to) — READ
 - read_jira_issue(issue_key) — READ
 - read_slack_threads(channel_ids, from, to) — READ (only the channels on the approved list in 01 · Context)
-- query_notion_database(database_id, edited_from, edited_to) — READ (Customer Interviews, Account Notes, Sales Call Notes)
+- query_notion_source(source_id, edited_from, edited_to) — READ (Customer Interviews, Account Notes, Sales Call Notes)
 - lookup_account_segment(account_name) — READ (Account Segments table in Notion; returns "Unmapped" when there's no match)
 - read_synthesis_reports(status=["draft","published"], from, to) — READ (past on-demand and weekly reports, used as context only, not as the baseline)
 - get_baseline_themes(weeks=6) — READ (the themes, counts and segments from past Juno reports)
@@ -126,7 +126,7 @@ Weekly themes are used as the baseline for 6 weeks, then archived. On-demand syn
 
 **Justification**
 
-Read · auto. Blast radius: none outside Juno. Nothing is changed or shared. The privacy risk is limited by scope: only the approved Slack channels, the CSUPPORT and PREQ projects in Jira, and the 3 Notion databases. No DMs or private channels.
+Read · auto. Blast radius: none outside Juno. Nothing is changed or shared. The privacy risk is limited by scope: only the approved Slack channels, the CSUPPORT and PREQ projects in Jira, and the 3 Notion sources. No DMs or private channels.
 
 Draft · auto. Blast radius: one person. The Notion report is created with status "Draft" and is visible only to the pre-configured user. Fully recoverable: it can be edited or deleted, and nothing reaches the team until the user shares it.
 
