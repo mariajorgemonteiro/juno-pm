@@ -17,6 +17,6 @@ _____
 
 ## Debrief
 
-- **What worked:** _____
-- **What broke / felt like a toy:** _____
-- **What I'd change next pass:** _____
+- **What worked:** show the weekly signals differences
+- **What broke / felt like a toy:** not clear if Juno is it's own an application or an agent
+- **What I'd change next pass:** have a signals weekly signal differences historically evolution
