@@ -11,7 +11,7 @@ _____
 ## What it demonstrates
 
 Notification on Slack that the Weekly Diff Signal report is available.
-I can check on Notion and also on Juno App
+PM can check on Notion and also on Juno App
 
 _____
 
