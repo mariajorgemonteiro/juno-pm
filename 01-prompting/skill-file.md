@@ -14,7 +14,7 @@ _____
 
 Turn scattered, raw signals from Slack threads, Jira tickets, and Notion docs into a clear synthesis the team can act on. Surface the risks and decisions that most deserve attention this week.
 
-Dedupe across tools, since the same problem often shows up as a Slack thread, a Jira ticket and a Notion doc. Then cluster the signals into distinct user problems, rank them by frequency, affected segment and business impact, and separate evidence from inference. Stop at insight: no  solutions, specs or backlog changes.
+Dedupe across tools, since the same problem often shows up as a Slack thread, a Jira ticket and a Notion doc. Then cluster the signals into distinct user problems, rank them by frequency, affected segment and business impact, the risk they represent and separate evidence from inference. Stop at insight: no  solutions, specs or backlog changes.
 
 _____
 
