@@ -10,12 +10,8 @@ _____
 
 ## Task
 
-Each Monday, compare last week's signals from the approved Jira projects, Slack channels and Notion sources against the 6-week baseline, and draft a Notion report of what changed.
-- Dedupe across tools, since the same problem often shows up as a Slack thread, a Jira ticket and a Notion doc.
-- Cluster signals into distinct user problems, and label each theme as new, growing, fading, or appearing in a new segment.
-- Rank themes by frequency, affected segment, business impact and risk, so the PM sees what most deserves attention this week.
-- Separate evidence from inference.
-- Stop at insight: no solutions, specs or backlog changes.
+Each Monday, compare last week's signals from the approved Jira projects, Slack channels and Notion sources against the 6-week baseline, and draft a Notion report of what changed. Surface the risks and decisions that most deserve the PM's attention this week.
+Dedupe across tools, since the same problem often shows up as a Slack thread, a Jira ticket and a Notion doc. Then cluster the signals into distinct user problems, label each theme as new, growing, fading or appearing in a new segment, and rank them by frequency, affected segment, business impact and risk. Separate evidence from inference. Stop at insight: no solutions, specs or backlog changes.
 
 _____
 
